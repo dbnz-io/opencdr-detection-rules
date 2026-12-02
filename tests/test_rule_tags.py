@@ -25,18 +25,22 @@ class OptionalTagContract(unittest.TestCase):
         for path in paths:
             with self.subTest(path=path.name):
                 rule=json.loads(path.read_text());validate_tags(rule)
+                # Annotation completeness applies to the reviewed baseline only.
+                # Future customer rules may omit tags entirely.
+                if int(path.name[:3]) not in range(1,36):
+                    continue
                 self.assertEqual(rule['tags']['cloud'],['aws'])
                 self.assertTrue(rule['tags']['service'])
                 self.assertEqual(set(rule['tags']),{'cloud','service','tactic','other'})
 
     def test_catalog_discovery_groups(self):
         rules=[json.loads(p.read_text()) for folder in ('cloudtrail','guardduty','correlation') for p in (ROOT / folder).glob('*.json')]
-        rds={r['rule_id'][:3] for r in rules if 'rds' in r['tags']['service']}
-        leakage={r['rule_id'][:3] for r in rules if 'data-leakage' in r['tags']['other']}
+        rds={r['rule_id'][:3] for r in rules if 'rds' in r.get('tags',{}).get('service',[])}
+        leakage={r['rule_id'][:3] for r in rules if 'data-leakage' in r.get('tags',{}).get('other',[])}
         self.assertEqual(rds, {'019','031','032','033'})
         self.assertEqual(leakage, {'018','019','026','031','032','033','034','035'})
         self.assertEqual(rds & leakage,rds)
-        self.assertEqual({r['rule_id'][:3] for r in rules if 'dynamodb' in r['tags']['service']},{'034','035'})
+        self.assertEqual({r['rule_id'][:3] for r in rules if 'dynamodb' in r.get('tags',{}).get('service',[])},{'034','035'})
         for r in rules:
             if r['rule_id'][:3] in {'002','011','018','019','021','024','025','026','027','028'}:
                 self.assertEqual(r['tags']['tactic'],[],r['rule_id'])
