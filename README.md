@@ -339,3 +339,11 @@ New rules are the highest-value contribution. To add one:
 If you're only touching an existing rule's conditions (not adding a new one), a PR here plus a bump
 of the submodule pin on the consuming side is enough — no new fixture needed unless the rule's
 matching behavior changed in a way existing fixtures don't cover.
+
+## Database leakage investigation pack (opt in)
+
+Rules 031–035 add RDS DB/cluster snapshot public and account sharing, RDS and
+DynamoDB export requests, and DynamoDB Scan review signals. All are **disabled by
+default** with no automated responses. See [prerequisites, tuning and validation](docs/database-leakage.md)
+before enabling: DynamoDB delivery/data events need explicit setup, and version 031
+overlaps the existing 019 policy. These rules do not establish confirmed data theft.
