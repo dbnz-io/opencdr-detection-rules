@@ -1,0 +1,46 @@
+{
+  "rule_id": "032_rds_snapshot_account_sharing",
+  "rule_kind": "signal",
+  "created_by": "opencdr",
+  "version": 1,
+  "description": "RDS DB or cluster snapshot restore access granted to one or more explicitly named AWS accounts. Review signal, not an unauthorized-sharing verdict.",
+  "enabled": false,
+  "severity": "MEDIUM",
+  "notify": false,
+  "response_actions": [],
+  "playbook": "Extract EVERY recipient from valuesToAdd and compare with approved accounts and change records. Mixed approved/unapproved recipient arrays need per-element review. Verify current restore attributes. Legitimate backup and disaster recovery sharing is common. Do not automatically revoke access.",
+  "conditions": [
+    {
+      "field": "source",
+      "op": "equals",
+      "value": "cloudtrail"
+    },
+    {
+      "field": "api.service",
+      "op": "equals",
+      "value": "rds.amazonaws.com"
+    },
+    {
+      "field": "activity_name",
+      "op": "in",
+      "value": [
+        "ModifyDBSnapshotAttribute",
+        "ModifyDBClusterSnapshotAttribute"
+      ]
+    },
+    {
+      "field": "api.error_code",
+      "op": "not_exists"
+    },
+    {
+      "field": "raw_event.detail.requestParameters.attributeName",
+      "op": "equals",
+      "value": "restore"
+    },
+    {
+      "field": "raw_event.detail.requestParameters.valuesToAdd",
+      "op": "matches",
+      "value": "^\\[.*['\"][0-9]{12}['\"].*\\]$"
+    }
+  ]
+}

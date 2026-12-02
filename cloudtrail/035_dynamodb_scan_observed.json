@@ -1,0 +1,43 @@
+{
+  "rule_id": "035_dynamodb_scan_observed",
+  "rule_kind": "signal",
+  "created_by": "opencdr",
+  "version": 1,
+  "description": "Successful DynamoDB Scan of a named table. Low-confidence read signal for sensitive-table monitoring, not evidence of bulk bytes or data theft.",
+  "enabled": false,
+  "severity": "LOW",
+  "notify": false,
+  "response_actions": [],
+  "playbook": "Requires explicitly enabled CloudTrail DynamoDB table data events and verified forwarding. Scope to sensitive tableName values before enabling. Review actor/session, source IP, segment/totalSegments, pagination and limit. Legitimate ETL, backup and application scans are common. API call count is not rows returned or bytes transferred; correlate manually with workload context.",
+  "conditions": [
+    {
+      "field": "source",
+      "op": "equals",
+      "value": "cloudtrail"
+    },
+    {
+      "field": "api.service",
+      "op": "equals",
+      "value": "dynamodb.amazonaws.com"
+    },
+    {
+      "field": "activity_name",
+      "op": "in",
+      "value": [
+        "Scan"
+      ]
+    },
+    {
+      "field": "api.error_code",
+      "op": "not_exists"
+    },
+    {
+      "field": "raw_event.detail.requestParameters.tableName",
+      "op": "exists"
+    },
+    {
+      "field": "actor.arn",
+      "op": "exists"
+    }
+  ]
+}

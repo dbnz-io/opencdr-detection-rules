@@ -1,0 +1,43 @@
+{
+  "rule_id": "034_dynamodb_export_requested",
+  "rule_kind": "signal",
+  "created_by": "opencdr",
+  "version": 1,
+  "description": "DynamoDB point-in-time export to S3 requested successfully. Includes full and incremental exports; not proof of completed exfiltration.",
+  "enabled": false,
+  "severity": "MEDIUM",
+  "notify": false,
+  "response_actions": [],
+  "playbook": "Review tableArn, s3Bucket, s3BucketOwner, s3Prefix, exportType and response export ARN. Resolve destination ownership when not reported. Compare with approved analytics and backup exports, then verify task completion and destination reads. Requires DynamoDB events to reach the processor.",
+  "conditions": [
+    {
+      "field": "source",
+      "op": "equals",
+      "value": "cloudtrail"
+    },
+    {
+      "field": "api.service",
+      "op": "equals",
+      "value": "dynamodb.amazonaws.com"
+    },
+    {
+      "field": "activity_name",
+      "op": "in",
+      "value": [
+        "ExportTableToPointInTime"
+      ]
+    },
+    {
+      "field": "api.error_code",
+      "op": "not_exists"
+    },
+    {
+      "field": "raw_event.detail.requestParameters.tableArn",
+      "op": "exists"
+    },
+    {
+      "field": "raw_event.detail.requestParameters.s3Bucket",
+      "op": "exists"
+    }
+  ]
+}

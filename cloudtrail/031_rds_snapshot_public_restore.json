@@ -1,0 +1,46 @@
+{
+  "rule_id": "031_rds_snapshot_public_restore",
+  "rule_kind": "signal",
+  "created_by": "opencdr",
+  "version": 1,
+  "description": "RDS DB or cluster snapshot granted public restore permissions. Exposure does not prove data was copied.",
+  "enabled": false,
+  "severity": "HIGH",
+  "notify": true,
+  "response_actions": [],
+  "playbook": "Verify current snapshot restore permissions and source event success. Remove public sharing only after reviewing backup and recovery dependencies. Inspect snapshot contents, sharing history and subsequent copies; do not claim confirmed theft from a permission change alone.",
+  "conditions": [
+    {
+      "field": "source",
+      "op": "equals",
+      "value": "cloudtrail"
+    },
+    {
+      "field": "api.service",
+      "op": "equals",
+      "value": "rds.amazonaws.com"
+    },
+    {
+      "field": "activity_name",
+      "op": "in",
+      "value": [
+        "ModifyDBSnapshotAttribute",
+        "ModifyDBClusterSnapshotAttribute"
+      ]
+    },
+    {
+      "field": "api.error_code",
+      "op": "not_exists"
+    },
+    {
+      "field": "raw_event.detail.requestParameters.attributeName",
+      "op": "equals",
+      "value": "restore"
+    },
+    {
+      "field": "raw_event.detail.requestParameters.valuesToAdd",
+      "op": "matches",
+      "value": "^\\[.*['\"]all['\"].*\\]$"
+    }
+  ]
+}
