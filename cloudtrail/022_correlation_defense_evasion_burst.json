@@ -25,5 +25,24 @@
       ]
     },
     { "field": "api.error_code", "op": "not_exists" }
-  ]
+  ],
+  "version": 1,
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "cloudtrail",
+      "guardduty",
+      "config",
+      "securityhub"
+    ],
+    "tactic": [
+      "TA0112"
+    ],
+    "other": [
+      "logging-disruption",
+      "detection-disruption"
+    ]
+  }
 }

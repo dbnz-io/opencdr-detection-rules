@@ -2,7 +2,7 @@
   "rule_id": "035_dynamodb_scan_observed",
   "rule_kind": "signal",
   "created_by": "opencdr",
-  "version": 1,
+  "version": 2,
   "description": "Successful DynamoDB Scan of a named table. Low-confidence read signal for sensitive-table monitoring, not evidence of bulk bytes or data theft.",
   "enabled": false,
   "severity": "LOW",
@@ -39,5 +39,22 @@
       "field": "actor.arn",
       "op": "exists"
     }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "dynamodb"
+    ],
+    "tactic": [
+      "TA0009"
+    ],
+    "other": [
+      "data-leakage",
+      "data-access",
+      "scan",
+      "data-events-required"
+    ]
+  }
 }

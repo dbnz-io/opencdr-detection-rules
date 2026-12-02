@@ -2,7 +2,7 @@
   "rule_id": "031_rds_snapshot_public_restore",
   "rule_kind": "signal",
   "created_by": "opencdr",
-  "version": 1,
+  "version": 2,
   "description": "RDS DB or cluster snapshot granted public restore permissions. Exposure does not prove data was copied.",
   "enabled": false,
   "severity": "HIGH",
@@ -42,5 +42,21 @@
       "op": "matches",
       "value": "^\\[.*['\"]all['\"].*\\]$"
     }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "rds"
+    ],
+    "tactic": [
+      "TA0010"
+    ],
+    "other": [
+      "data-leakage",
+      "public-exposure",
+      "snapshot-sharing"
+    ]
+  }
 }

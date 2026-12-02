@@ -13,9 +13,23 @@
     }
   ],
   "playbook": "Re-enable CloudTrail logging immediately. Treat this as an active incident — an attacker attempting to blind your detection capability. Review all IAM activity in the window between the stop and re-enable. Check if other logging services (Config, GuardDuty) were also tampered with.",
-  "version": 2,
+  "version": 3,
   "conditions": [
     { "field": "activity_name", "op": "in", "value": ["StopLogging", "DeleteTrail", "UpdateTrail"] },
     { "field": "api.service", "op": "equals", "value": "cloudtrail.amazonaws.com" }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "cloudtrail"
+    ],
+    "tactic": [
+      "TA0112"
+    ],
+    "other": [
+      "logging-disruption"
+    ]
+  }
 }

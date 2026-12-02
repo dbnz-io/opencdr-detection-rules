@@ -8,9 +8,24 @@
   "notify": true,
   "response_module": "",
   "playbook": "Confirm the new user was created by an authorised principal via your change management process. Check if a policy was attached shortly after (look for correlated signals). If unexpected, disable the user immediately.",
-  "version": 1,
+  "version": 2,
   "conditions": [
     { "field": "activity_name", "op": "equals", "value": "CreateUser" },
     { "field": "api.service", "op": "equals", "value": "iam.amazonaws.com" }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "iam"
+    ],
+    "tactic": [
+      "TA0003"
+    ],
+    "other": [
+      "identity",
+      "account-creation"
+    ]
+  }
 }

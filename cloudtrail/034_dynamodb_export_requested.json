@@ -2,7 +2,7 @@
   "rule_id": "034_dynamodb_export_requested",
   "rule_kind": "signal",
   "created_by": "opencdr",
-  "version": 1,
+  "version": 2,
   "description": "DynamoDB point-in-time export to S3 requested successfully. Includes full and incremental exports; not proof of completed exfiltration.",
   "enabled": false,
   "severity": "MEDIUM",
@@ -39,5 +39,22 @@
       "field": "raw_event.detail.requestParameters.s3Bucket",
       "op": "exists"
     }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "dynamodb",
+      "s3"
+    ],
+    "tactic": [
+      "TA0009"
+    ],
+    "other": [
+      "data-leakage",
+      "export",
+      "data-staging"
+    ]
+  }
 }

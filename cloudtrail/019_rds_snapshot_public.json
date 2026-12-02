@@ -15,9 +15,23 @@
     }
   ],
   "playbook": "Check the snapshot's restore attribute in the RDS console. If 'all' was added to the restore attribute list, the snapshot is publicly accessible. Remove the public permission immediately, assess what data the snapshot contains, and treat as a data breach.",
-  "version": 2,
+  "version": 3,
   "conditions": [
     { "field": "activity_name", "op": "equals", "value": "ModifyDBSnapshotAttribute" },
     { "field": "api.service", "op": "equals", "value": "rds.amazonaws.com" }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "rds"
+    ],
+    "tactic": [],
+    "other": [
+      "data-leakage",
+      "snapshot-sharing",
+      "legacy-broad-rule"
+    ]
+  }
 }

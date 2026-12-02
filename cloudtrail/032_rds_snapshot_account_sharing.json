@@ -2,7 +2,7 @@
   "rule_id": "032_rds_snapshot_account_sharing",
   "rule_kind": "signal",
   "created_by": "opencdr",
-  "version": 1,
+  "version": 2,
   "description": "RDS DB or cluster snapshot restore access granted to one or more explicitly named AWS accounts. Review signal, not an unauthorized-sharing verdict.",
   "enabled": false,
   "severity": "MEDIUM",
@@ -42,5 +42,21 @@
       "op": "matches",
       "value": "^\\[.*['\"][0-9]{12}['\"].*\\]$"
     }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "rds"
+    ],
+    "tactic": [
+      "TA0010"
+    ],
+    "other": [
+      "data-leakage",
+      "snapshot-sharing",
+      "account-sharing"
+    ]
+  }
 }

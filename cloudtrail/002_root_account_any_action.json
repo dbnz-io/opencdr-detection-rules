@@ -8,8 +8,22 @@
   "notify": true,
   "response_module": "",
   "playbook": "Root activity is almost always abnormal. Verify if this was intentional (e.g. billing change). If not, treat as a full account compromise: rotate root credentials, check for new IAM users or access keys, enable MFA on root immediately, and review all recent CloudTrail activity.",
-  "version": 1,
+  "version": 2,
   "conditions": [
     { "field": "actor.type", "op": "equals", "value": "Root" }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "iam"
+    ],
+    "tactic": [],
+    "other": [
+      "identity",
+      "root-account",
+      "administrative-activity"
+    ]
+  }
 }

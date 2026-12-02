@@ -13,10 +13,24 @@
     }
   ],
   "playbook": "Immediately review the bucket's public access settings, ACL, and bucket policy. Re-enable the S3 public access block if it was removed. If data was exposed, assess what objects were accessible and for how long. Notify affected parties if PII or sensitive data may have been exposed.",
-  "version": 2,
+  "version": 3,
   "conditions": [
     { "field": "activity_name", "op": "in", "value": ["PutBucketAcl", "PutBucketPolicy", "DeletePublicAccessBlock"] },
     { "field": "api.service", "op": "equals", "value": "s3.amazonaws.com" },
     { "field": "api.error_code", "op": "not_exists" }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "s3"
+    ],
+    "tactic": [],
+    "other": [
+      "data-leakage",
+      "public-exposure",
+      "bucket-permissions"
+    ]
+  }
 }

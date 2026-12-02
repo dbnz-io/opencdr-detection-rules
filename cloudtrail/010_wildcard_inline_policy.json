@@ -16,8 +16,23 @@
     }
   ],
   "playbook": "Review the inline policy content in IAM. Check for wildcard actions ('*') or broad resource scopes. Inline policies attached to unexpected principals during off-hours are high-fidelity indicators of privilege escalation. Detach if not authorised.",
-  "version": 2,
+  "version": 3,
   "conditions": [
     { "field": "activity_name", "op": "in", "value": ["PutUserPolicy", "PutRolePolicy", "PutGroupPolicy"] }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "iam"
+    ],
+    "tactic": [
+      "TA0004"
+    ],
+    "other": [
+      "identity",
+      "inline-policy"
+    ]
+  }
 }

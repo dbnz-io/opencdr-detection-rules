@@ -51,7 +51,7 @@ class DatabaseRules(unittest.TestCase):
                 self.assertEqual(len(found), 1)
                 signal = found[0]
                 self.assertEqual(signal['rule_id'], rule['rule_id'])
-                self.assertEqual(signal['rule_version'], 1)
+                self.assertEqual(signal['rule_version'], rule['version'])
                 self.assertEqual(signal['cloud_account_id'], raw['account'])
                 self.assertEqual(signal['cloud_region'], raw['region'])
                 self.assertEqual(signal['actor']['arn'], raw['detail']['userIdentity']['arn'])
