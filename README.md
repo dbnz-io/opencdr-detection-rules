@@ -356,3 +356,10 @@ Runtime detection rules carry optional `tags` categories: `cloud`, `service`, MI
 [contract, filter semantics and catalog mapping rationale](docs/rule-tags.md).
 Tags select candidates for review; they do not activate rules or automatically
 change the contents of an existing release.
+
+## Pinned full-catalog discovery
+
+Use `python3 scripts/export_catalog.py --commit FULL_COMMIT_SHA` to export a
+lossless, checksum-pinned discovery descriptor for all rule and list documents at
+an exact source commit. It does not import or deploy content. See the
+[source contract and consumer requirements](docs/catalog-source-contract.md).
