@@ -16,5 +16,19 @@
   "signal_conditions": [
     { "field": "category", "op": "equals", "value": "iam" },
     { "field": "api.error_code", "op": "not_exists" }
-  ]
+  ],
+  "version": 1,
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "iam"
+    ],
+    "tactic": [],
+    "other": [
+      "identity",
+      "activity-burst"
+    ]
+  }
 }

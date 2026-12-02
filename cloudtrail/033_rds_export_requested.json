@@ -2,7 +2,7 @@
   "rule_id": "033_rds_export_requested",
   "rule_kind": "signal",
   "created_by": "opencdr",
-  "version": 1,
+  "version": 2,
   "description": "RDS snapshot or cluster export to S3 requested successfully. Request acceptance does not establish export completion or external access.",
   "enabled": false,
   "severity": "MEDIUM",
@@ -39,5 +39,22 @@
       "field": "raw_event.detail.requestParameters.s3BucketName",
       "op": "exists"
     }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "rds",
+      "s3"
+    ],
+    "tactic": [
+      "TA0009"
+    ],
+    "other": [
+      "data-leakage",
+      "export",
+      "data-staging"
+    ]
+  }
 }

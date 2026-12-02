@@ -15,9 +15,24 @@
     }
   ],
   "playbook": "Re-enable the Config recorder and delivery channel. Review the configuration timeline gap — any resource changes made while Config was off will not have been recorded. Cross-reference with CloudTrail for activity during the outage window.",
-  "version": 2,
+  "version": 3,
   "conditions": [
     { "field": "activity_name", "op": "in", "value": ["StopConfigurationRecorder", "DeleteConfigurationRecorder", "DeleteDeliveryChannel"] },
     { "field": "api.service", "op": "equals", "value": "config.amazonaws.com" }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "config"
+    ],
+    "tactic": [
+      "TA0112"
+    ],
+    "other": [
+      "logging-disruption",
+      "configuration-monitoring"
+    ]
+  }
 }

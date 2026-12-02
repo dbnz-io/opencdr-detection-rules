@@ -8,7 +8,7 @@
   "notify": true,
   "response_module": "",
   "playbook": "GuardDuty finding not covered by a curated OpenCDR rule. Review in the GuardDuty console and triage manually.",
-  "version": 1,
+  "version": 2,
   "conditions": [
     { "field": "source", "op": "equals", "value": "guardduty" },
     { "field": "severity", "op": "in", "value": ["MEDIUM", "HIGH", "CRITICAL"] },
@@ -16,5 +16,18 @@
     { "field": "activity_name", "op": "not_matches", "value": "^(Backdoor|CryptoCurrency|Trojan):EC2/" },
     { "field": "activity_name", "op": "not_matches", "value": "^(Policy|Exfiltration):S3/(BucketAnonymousAccessGranted|BucketPublicAccessGranted|AnomalousBehavior|MaliciousIPCaller)$" },
     { "field": "activity_name", "op": "not_prefix", "value": "AttackSequence:" }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "guardduty"
+    ],
+    "tactic": [],
+    "other": [
+      "catch-all",
+      "multiple-tactics"
+    ]
+  }
 }

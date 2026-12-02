@@ -15,5 +15,21 @@
   "threshold": 5,
   "signal_conditions": [
     { "field": "rule_id", "op": "equals", "value": "001_console_login_no_mfa" }
-  ]
+  ],
+  "version": 1,
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "signin"
+    ],
+    "tactic": [
+      "TA0006"
+    ],
+    "other": [
+      "identity",
+      "login-burst"
+    ]
+  }
 }

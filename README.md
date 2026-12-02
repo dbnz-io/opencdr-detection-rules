@@ -347,3 +347,19 @@ DynamoDB export requests, and DynamoDB Scan review signals. All are **disabled b
 default** with no automated responses. See [prerequisites, tuning and validation](docs/database-leakage.md)
 before enabling: DynamoDB delivery/data events need explicit setup, and version 031
 overlaps the existing 019 policy. These rules do not establish confirmed data theft.
+
+## Optional discovery tags
+
+Runtime detection rules carry optional `tags` categories: `cloud`, `service`, MITRE
+`tactic` IDs and free-form `other`. Untagged rules are valid. For example, filter
+`service: rds` for RDS rules, or `other: data-leakage` across services. See the
+[contract, filter semantics and catalog mapping rationale](docs/rule-tags.md).
+Tags select candidates for review; they do not activate rules or automatically
+change the contents of an existing release.
+
+## Pinned full-catalog discovery
+
+Use `python3 scripts/export_catalog.py --commit FULL_COMMIT_SHA` to export a
+lossless, checksum-pinned discovery descriptor for all rule and list documents at
+an exact source commit. It does not import or deploy content. See the
+[source contract and consumer requirements](docs/catalog-source-contract.md).

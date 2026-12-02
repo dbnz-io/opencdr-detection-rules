@@ -8,9 +8,24 @@
   "notify": true,
   "response_module": "",
   "playbook": "Confirm the accessing principal is a known application or pipeline. If unexpected, rotate all values stored in the accessed parameters. Review the principal's session for further enumeration activity.",
-  "version": 1,
+  "version": 2,
   "conditions": [
     { "field": "activity_name", "op": "in", "value": ["GetParameter", "GetParameters", "GetParametersByPath"] },
     { "field": "api.service", "op": "equals", "value": "ssm.amazonaws.com" }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "ssm"
+    ],
+    "tactic": [
+      "TA0006"
+    ],
+    "other": [
+      "credential-access",
+      "parameter-read"
+    ]
+  }
 }

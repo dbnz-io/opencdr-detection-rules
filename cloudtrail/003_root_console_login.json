@@ -8,9 +8,25 @@
   "notify": true,
   "response_module": "",
   "playbook": "Confirm with the account owner if this login was intentional. Root console access should be an extremely rare event. If unexpected: lock down root by removing access keys, enforce MFA, and initiate a full account review.",
-  "version": 1,
+  "version": 2,
   "conditions": [
     { "field": "actor.type", "op": "equals", "value": "Root" },
     { "field": "activity_name", "op": "equals", "value": "ConsoleLogin" }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "signin"
+    ],
+    "tactic": [
+      "TA0001"
+    ],
+    "other": [
+      "identity",
+      "root-account",
+      "console-login"
+    ]
+  }
 }

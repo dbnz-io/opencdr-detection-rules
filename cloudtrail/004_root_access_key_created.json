@@ -8,10 +8,26 @@
   "notify": true,
   "response_module": "",
   "playbook": "Immediately disable and delete the newly created root access key. Root access keys must not exist per AWS security best practices. Treat this as a compromise event — review who performed the action and audit all recent root activity.",
-  "version": 2,
+  "version": 3,
   "conditions": [
     { "field": "actor.type", "op": "equals", "value": "Root" },
     { "field": "activity_name", "op": "equals", "value": "CreateAccessKey" },
     { "field": "api.error_code", "op": "not_exists" }
-  ]
+  ],
+  "tags": {
+    "cloud": [
+      "aws"
+    ],
+    "service": [
+      "iam"
+    ],
+    "tactic": [
+      "TA0003"
+    ],
+    "other": [
+      "identity",
+      "root-account",
+      "access-key"
+    ]
+  }
 }
