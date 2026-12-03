@@ -269,9 +269,10 @@ See [`lists/`](lists/) for examples covering `exact`, `cidr`, and every value ty
 
 ## What ships out of the box
 
-24 signal rules (19 CloudTrail-sourced + 5 GuardDuty-sourced) and 6 correlation rules
+28 signal rules (23 CloudTrail-sourced + 5 GuardDuty-sourced) and 6 correlation rules
 (4 pure-CloudTrail + 2 cross-source), covering initial access, persistence, privilege escalation,
 defense evasion, credential access, and exfiltration.
+Rules 031–035 are opt-in and disabled in the source catalog.
 
 ### Signal rules
 
@@ -284,7 +285,6 @@ defense evasion, credential access, and exfiltration.
 | `005` IAM user created | MEDIUM | Persistence |
 | `006` Access key created | MEDIUM | Persistence |
 | `007` IAM role created | MEDIUM | Persistence |
-| `008` Lambda function created or updated | MEDIUM | Persistence |
 | `009` AdministratorAccess policy attached | CRITICAL | Privilege Escalation |
 | `010` Wildcard inline policy created | HIGH | Privilege Escalation |
 | `011` Security group ingress rule added | MEDIUM | Defense Evasion |
@@ -312,6 +312,18 @@ defense evasion, credential access, and exfiltration.
 | `023` Credential harvesting | CRITICAL | 3+ secrets/SSM accesses from same actor in 5 min |
 | `029` GuardDuty credential compromise → privilege escalation *(cross-source)* | CRITICAL | Same actor: GuardDuty-flagged compromised credential, then admin policy attached, within 15 min |
 | `030` GuardDuty backdoor → secrets access *(cross-source, visibility only)* | HIGH | Same source IP: GuardDuty backdoor/C2 finding, then Secrets Manager access, within 15 min |
+
+### Retired rules
+
+`008_lambda_modified` is retired from the shared catalog. It matched ordinary Lambda
+creation and code updates, including `UpdateFunctionCode20150331v2`, and included a
+`disable_lambda_function` response action. Its ID remains reserved; historical source
+is available in Git at commit `12a635a9052d878f78eb12a1798c5a119fad2b85`.
+
+Removing the catalog document does not disable already deployed copies or delete
+historical findings. Deployed copies require a separate, revision-checked disabling
+change on each intended Core target. Other Lambda telemetry remains available to
+more precise detections.
 
 ## How these rules get consumed
 
