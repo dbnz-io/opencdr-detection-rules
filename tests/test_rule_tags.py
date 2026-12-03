@@ -21,7 +21,8 @@ class OptionalTagContract(unittest.TestCase):
 
     def test_runtime_catalog_annotated_and_valid(self):
         paths=[p for folder in ('cloudtrail','guardduty','correlation') for p in (ROOT / folder).glob('*.json') if int(p.name[:3]) in range(1,36)]
-        self.assertGreaterEqual(len(paths),35)
+        expected = {f'{number:03}' for number in range(1,36)} - {'008'}
+        self.assertEqual({path.name[:3] for path in paths}, expected)
         for path in paths:
             with self.subTest(path=path.name):
                 rule=json.loads(path.read_text());validate_tags(rule)

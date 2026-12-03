@@ -50,7 +50,7 @@ version/hash and dependency pins before release preparation.
 
 ## Catalog mapping review — 2026-12-02
 
-All 35 runtime detections (001–035) have cloud/service/other metadata. Fixture-only
+All 34 current runtime detections (001–035, except retired 008) have cloud/service/other metadata. Fixture-only
 root test files and reference lists are not runtime detections and are not retagged.
 Reference lists retain their existing independent `labels` contract. Per-rule content
 versions are incremented to reflect metadata edits; detection conditions and operational
@@ -65,7 +65,6 @@ permanently track upstream. Future vocabulary updates need review.
 | --- | --- |
 | 001, 003 | TA0001: console use is relevant to valid-account initial access; MFA absence/root alone does not establish compromise |
 | 004–007 | TA0003: additional credentials, accounts and roles are persistence mechanisms; ordinary provisioning remains legitimate |
-| 008 | TA0002, TA0003: Lambda code changes can establish serverless execution/persistence |
 | 009, 010, 029 | TA0004: administrative policy grants/elevation, including correlated compromise evidence |
 | 012–015, 022 | TA0112: monitoring/security-tool disruption, not merely hiding activity |
 | 016, 017, 020, 023, 030 | TA0006: secret/parameter credential access and login/credential harvesting patterns |
@@ -87,7 +86,7 @@ are added; the requested tactic field stores tactic IDs only.
 On 2026-12-02, five repository taxonomy tests passed, plus the existing database
 fixture suite (six tests total). Catalog annotations were also checked against the
 Principal Engineer's Core candidate in `opencdr-core-rule-tags-20261202.TKfXk8`:
-all 35 documents passed its rule schema, normalized tags were identical to catalog
+all 35 documents before retirement of 008 passed its rule schema, normalized tags were identical to catalog
 values, and its real filter selected exactly 019/031/032/033 for RDS AND data-leakage
 (case-insensitive other). Untagged rules passed an empty filter and did not match an
 AWS-tag filter. These are offline domain checks, not deployed API/UI verification.
